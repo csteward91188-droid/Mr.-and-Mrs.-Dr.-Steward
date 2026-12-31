@@ -4,8 +4,8 @@
 <!--
  TITLE: The Steward Wedding Invitation
  AUTHOR: Christopher Steward P.h D.
- VERSION: 1.4.0 | 2026-12-31 13:28 CST
- DESCRIPTION: Mobile-friendly botanical wedding invitation with automatic photo gallery, Survey123 RSVP and moderated ArcGIS guestbook.
+ VERSION: 1.6.0 | 2026-12-31 14:51 CST
+ DESCRIPTION: Mobile-friendly botanical wedding invitation with compact swipeable photo carousel, Survey123 RSVP and moderated ArcGIS guestbook.
  EDIT: Locate WEDDING_CONFIG near the bottom to update names, ceremony time and embed URLs. Add WebP images to images/gallery/ and GitHub Actions will build the gallery.
  PRIVACY: Keep private RSVP data and credentials out of this public repository. Connect the guestbook only to a separate public table containing approved, consented messages.
 -->
@@ -125,10 +125,18 @@ dialog::backdrop{background:var(--cream)}
 .hero-photo{margin:0;position:relative;padding:10px;border:1px solid #aebfa6;border-radius:230px 230px 12px 12px;background:#fffdf7;box-shadow:0 14px 35px #293d311c}
 .hero-photo img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:220px 220px 6px 6px}
 .gallery-section{background:#fffdf7;border-bottom:1px solid var(--line)}
-.photo-gallery{columns:3;column-gap:18px;max-width:1060px;margin:auto}
-.photo-card{display:block;width:100%;padding:0;border:6px solid #fff;background:#fff;margin:0 0 18px;break-inside:avoid;box-shadow:0 3px 16px #293d3115;border-radius:4px;overflow:hidden;transition:transform .2s,box-shadow .2s}
-.photo-card img{display:block;width:100%;height:auto}
-.photo-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px #293d3127}
+/* One horizontal row keeps the invitation short as the gallery grows. */
+.photo-gallery{display:flex;gap:16px;max-width:1060px;margin:auto;padding:4px 0 12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#b8c7ac transparent}
+.photo-gallery:focus-visible{outline:3px solid #af765e;outline-offset:4px;border-radius:5px}
+.photo-card{flex:0 0 calc((100% - 32px)/3);min-width:0;display:block;padding:5px;border:1px solid var(--line);background:var(--paper);border-radius:7px;overflow:hidden;scroll-snap-align:start;text-align:center;transition:border-color .2s,box-shadow .2s}
+.photo-card img{display:block;width:100%;height:clamp(220px,28vw,315px);object-fit:cover;object-position:center 48%;border-radius:3px}
+.photo-card:hover{border-color:var(--sage);box-shadow:0 4px 12px #293d3120}
+.photo-card:focus-visible{outline-offset:-4px}
+.gallery-toolbar{display:flex;align-items:center;justify-content:center;gap:18px;margin:12px auto 0}
+.gallery-arrow{display:grid;place-items:center;width:46px;height:46px;border:1px solid #a8b9a1;border-radius:50%;background:transparent;color:var(--olive);font-size:1.35rem;line-height:1;transition:background .2s}
+.gallery-arrow:hover:not(:disabled){background:#e4ecdf}
+.gallery-arrow:disabled{opacity:.35;cursor:default}
+.gallery-position{min-width:106px;text-align:center;color:var(--muted);font-size:.83rem;font-variant-numeric:tabular-nums}
 .photo-lightbox{position:fixed;inset:0;background:#1e3028f5;width:100%;height:100%;max-height:100%;margin:0;overflow:auto;color:#fff}
 .photo-lightbox::backdrop{background:#1e3028}
 .lightbox-content{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 16px;gap:12px}
@@ -137,8 +145,8 @@ dialog::backdrop{background:var(--cream)}
 .lightbox-controls button,.lightbox-close{border:1px solid #cad6c2;border-radius:4px;background:#324b3b;color:#fff;min-height:44px;padding:8px 18px}
 .lightbox-close{align-self:flex-end}
 #photo-position{min-width:64px;text-align:center;font-size:.86rem}
-@media(max-width:760px){.hero-inner{grid-template-columns:1fr;gap:32px;padding:55px 8px 48px}.hero h1{font-size:clamp(2.7rem,9vw,4.4rem)}.hero-photo{width:min(79vw,374px);margin:auto;padding:7px}.photo-gallery{columns:2;column-gap:10px}.photo-card{border-width:4px;margin-bottom:10px}.lightbox-controls{gap:10px}.lightbox-controls button{padding:8px 12px}}
-@media(max-width:330px){.photo-gallery{columns:1}}
+@media(max-width:760px){.hero-inner{grid-template-columns:1fr;gap:32px;padding:55px 8px 48px}.hero h1{font-size:clamp(2.7rem,9vw,4.4rem)}.hero-photo{width:min(79vw,374px);margin:auto;padding:7px}.photo-gallery{gap:12px}.photo-card{flex-basis:calc((100% - 12px)/2);padding:4px}.photo-card img{height:clamp(230px,47vw,300px)}.lightbox-controls{gap:10px}.lightbox-controls button{padding:8px 12px}}
+@media(max-width:520px){.photo-card{flex-basis:100%}.photo-card img{height:clamp(240px,76vw,320px)}.gallery-toolbar{gap:12px}}
 
 /* Approved guestbook messages. */
 .guestbook-section{background:#f3f0e6;border-top:1px solid var(--line)}
@@ -196,8 +204,8 @@ dialog::backdrop{background:var(--cream)}
   <div class="time-box"><div class="number" id="days">---</div><div class="countdown-unit">Days</div></div>
 </div></section>
 <section class="section gallery-section" id="photos"><div class="wrap">
-  <div class="section-head"><h2>Our favorite moments</h2><p class="muted">A few memories from our journey together.</p></div>
-  <div class="photo-gallery">
+  <div class="section-head"><h2>Our favorite moments</h2><p class="muted">Swipe or browse our memories. Tap any photo to view it full-screen.</p></div>
+  <div class="photo-gallery" id="gallery-track" role="region" aria-label="Engagement photo carousel" tabindex="0">
     <!-- GALLERY_START -->
     <button class="photo-card" type="button" aria-label="Enlarge photo: Elizabeth embracing Christopher with her engagement ring visible"><img src="images/gallery/IMG_8832.webp" alt="Elizabeth embracing Christopher with her engagement ring visible" width="1536" height="1024" loading="lazy" decoding="async"></button>
     <button class="photo-card" type="button" aria-label="Enlarge photo: Christopher kissing Elizabeth’s hand"><img src="images/gallery/IMG_8834.webp" alt="Christopher kissing Elizabeth’s hand" width="1024" height="1536" loading="lazy" decoding="async"></button>
@@ -206,6 +214,11 @@ dialog::backdrop{background:var(--cream)}
     <button class="photo-card" type="button" aria-label="Enlarge photo: Christopher and Elizabeth sharing a kiss on a garden path"><img src="images/gallery/IMG_8844.webp" alt="Christopher and Elizabeth sharing a kiss on a garden path" width="1024" height="1536" loading="lazy" decoding="async"></button>
     <button class="photo-card" type="button" aria-label="Enlarge photo: Close-up of their hands and Elizabeth’s engagement ring"><img src="images/gallery/IMG_5175.webp" alt="Close-up of their hands and Elizabeth’s engagement ring" width="1430" height="1907" loading="lazy" decoding="async"></button>
     <!-- GALLERY_END -->
+  </div>
+  <div id="gallery-toolbar" class="gallery-toolbar" hidden>
+    <button id="gallery-prev" class="gallery-arrow" type="button" aria-label="Previous gallery photo" aria-controls="gallery-track">←</button>
+    <span id="gallery-position" class="gallery-position"></span>
+    <button id="gallery-next" class="gallery-arrow" type="button" aria-label="Next gallery photo" aria-controls="gallery-track">→</button>
   </div>
 </div></section>
 <section class="section" id="details"><div class="wrap">
@@ -262,7 +275,7 @@ const WEDDING_CONFIG = {
   partnerOne: 'Dr. Christopher Steward',
   partnerTwo: 'Elizabeth Barry',
   date: '2027-04-11',
-  ceremonyTime: '12:30 PM',
+  ceremonyTime: '',
   survey123EmbedUrl: 'https://survey123.arcgis.com/share/7ffecd063cff4b5395a144a64586f9df?embed=fullScreen&hide=navbar,footer',
   agolMapEmbedUrl: '',
   // Public, read-only table with approved messages only. Never use the RSVP layer.
@@ -483,6 +496,59 @@ function setupGuestbook() {
   },120000)
 }
 
+/* Browse the gallery by touch, arrow buttons or keyboard. */
+function setupGalleryCarousel() {
+  const track = document.getElementById('gallery-track')
+  const cards = Array.from(track.querySelectorAll('.photo-card'))
+  const toolbar = document.getElementById('gallery-toolbar')
+  const previous = document.getElementById('gallery-prev')
+  const next = document.getElementById('gallery-next')
+  const position = document.getElementById('gallery-position')
+  if (cards.length < 2) return
+  toolbar.hidden = false
+
+  let firstVisible = 0
+  function updateControls() {
+    const bounds = track.getBoundingClientRect()
+    const visible = cards.map((card,index) => {
+      const rect = card.getBoundingClientRect()
+      return {index, width:Math.max(0,Math.min(rect.right,bounds.right)-Math.max(rect.left,bounds.left)), fullWidth:rect.width}
+    }).filter(card => card.width >= card.fullWidth * 0.55)
+    if (visible.length) {
+      firstVisible = visible[0].index
+      const last = visible[visible.length-1].index + 1
+      const first = firstVisible + 1
+      position.textContent = first === last ? first + ' of ' + cards.length : first + '–' + last + ' of ' + cards.length
+    }
+    const maxScroll = Math.max(0,track.scrollWidth-track.clientWidth)
+    previous.disabled = track.scrollLeft <= 2
+    next.disabled = track.scrollLeft >= maxScroll-2
+    toolbar.hidden = maxScroll <= 2
+  }
+  function step(direction) {
+    const index = Math.max(0,Math.min(cards.length-1,firstVisible+direction))
+    const distance = cards[index].getBoundingClientRect().left - track.getBoundingClientRect().left
+    track.scrollTo({left:track.scrollLeft+distance,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+  }
+  previous.addEventListener('click',() => step(-1))
+  next.addEventListener('click',() => step(1))
+  track.addEventListener('scroll',updateControls,{passive:true})
+  track.addEventListener('keydown',event => {
+    if (event.target !== track) return
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault()
+      step(event.key === 'ArrowLeft' ? -1 : 1)
+    }
+  })
+  if (typeof ResizeObserver === 'function') {
+    const observer = new ResizeObserver(updateControls)
+    observer.observe(track)
+  } else {
+    window.addEventListener('resize',updateControls)
+  }
+  updateControls()
+}
+
 /* Open gallery photos at their full aspect ratio. */
 function setupGallery() {
   const cards = Array.from(document.querySelectorAll('.photo-card'))
@@ -530,6 +596,7 @@ if (loadEmbed(WEDDING_CONFIG.survey123EmbedUrl,'survey-frame','rsvp-placeholder'
   document.getElementById('survey-link').href = 'https://arcg.is/1H09ua3'
   document.getElementById('survey-fallback').hidden = false
 }
+setupGalleryCarousel()
 setupGallery()
 setupGuestbook()
 setupEnvelope()
