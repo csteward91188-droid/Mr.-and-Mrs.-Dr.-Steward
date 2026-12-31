@@ -4,7 +4,7 @@
 <!--
  TITLE: The Steward Wedding Invitation
  AUTHOR: Christopher Steward P.h D.
- VERSION: 1.0.0 | 2026-12-31 10:58 CST
+ VERSION: 1.1.0 | 2026-12-31 12:39 CST
  DESCRIPTION: Self-contained, mobile-friendly botanical wedding invitation for GitHub Pages.
  EDIT: Locate WEDDING_CONFIG near the bottom to update names, ceremony time and embed URLs.
  PRIVACY: Keep guest data and credentials out of this public repository.
@@ -127,7 +127,7 @@ dialog::backdrop{background:var(--cream)}
     <p data-short-date>April 11, 2027</p>
     <button class="envelope" id="open-envelope" type="button" aria-label="Open wedding invitation">
       <span class="envelope-back"></span>
-      <span class="letter"><strong data-names>Partner One &amp; Partner Two</strong><small data-short-date>April 11, 2027</small></span>
+      <span class="letter"><strong data-names>Dr. Christopher Steward &amp; Elizabeth Barry</strong><small data-short-date>April 11, 2027</small></span>
       <span class="envelope-front"></span><span class="flap"></span><span class="seal">S</span>
     </button>
     <p class="open-label">Tap the seal to open your invitation.</p>
@@ -146,7 +146,7 @@ dialog::backdrop{background:var(--cream)}
   <div class="wrap hero-inner">
     <p class="intro">It's finally happening!</p>
     <div class="floral-divider" aria-hidden="true"><span>❦</span></div>
-    <h1><span id="partner-one">Partner One</span><br><span class="amp">&amp;</span><br><span id="partner-two">Partner Two</span></h1>
+    <h1><span id="partner-one">Dr. Christopher Steward</span><br><span class="amp">&amp;</span><br><span id="partner-two">Elizabeth Barry</span></h1>
     <p class="date-line" data-full-date>Sunday, April 11, 2027</p>
     <p class="venue-line">The Brim · Kansas City, Missouri</p>
     <div class="actions"><a class="button" href="#details">Wedding details</a><a class="button secondary" href="#rsvp">RSVP</a></div>
@@ -184,7 +184,7 @@ dialog::backdrop{background:var(--cream)}
   <p id="survey-fallback" class="muted" hidden style="text-align:center;margin-top:16px">Trouble viewing the form? <a id="survey-link" target="_blank" rel="noopener noreferrer">Open RSVP in a new tab</a>.</p>
 </div></section>
 </main>
-<footer><div class="floral-divider" aria-hidden="true"><span>❦</span></div><p class="signoff" data-names>Partner One &amp; Partner Two</p><p><span data-short-date>April 11, 2027</span> · Kansas City, Missouri</p></footer>
+<footer><div class="floral-divider" aria-hidden="true"><span>❦</span></div><p class="signoff" data-names>Dr. Christopher Steward &amp; Elizabeth Barry</p><p><span data-short-date>April 11, 2027</span> · Kansas City, Missouri</p></footer>
 <script>
 'use strict'
 /* Edit wedding details here. Use public HTTPS embed URLs only. */
@@ -193,7 +193,7 @@ const WEDDING_CONFIG = {
   partnerTwo: 'Elizabeth Barry',
   date: '2027-04-11',
   ceremonyTime: '',
-  survey123EmbedUrl: '',
+  survey123EmbedUrl: 'https://survey123.arcgis.com/share/7ffecd063cff4b5395a144a64586f9df?embed=fullScreen&hide=navbar,footer',
   agolMapEmbedUrl: '',
   showEnvelope: true
 }
@@ -302,7 +302,7 @@ setInterval(updateCountdown,60000)
 addBotanicals()
 loadEmbed(WEDDING_CONFIG.agolMapEmbedUrl,'map-frame','map-placeholder')
 if (loadEmbed(WEDDING_CONFIG.survey123EmbedUrl,'survey-frame','rsvp-placeholder')) {
-  document.getElementById('survey-link').href = WEDDING_CONFIG.survey123EmbedUrl
+  document.getElementById('survey-link').href = 'https://arcg.is/1H09ua3'
   document.getElementById('survey-fallback').hidden = false
 }
 setupEnvelope()
