@@ -4,9 +4,9 @@
 <!--
  TITLE: The Steward Wedding Invitation
  AUTHOR: Christopher Steward P.h D.
- VERSION: 1.2.0 | 2026-12-31 12:54 CST
- DESCRIPTION: Mobile-friendly botanical wedding invitation with engagement photos, gallery and Survey123 RSVP.
- EDIT: Locate WEDDING_CONFIG near the bottom to update names, ceremony time and embed URLs. Keep the images folder beside index.html.
+ VERSION: 1.3.0 | 2026-12-31 13:20 CST
+ DESCRIPTION: Mobile-friendly botanical wedding invitation with automatic photo gallery and Survey123 RSVP.
+ EDIT: Locate WEDDING_CONFIG near the bottom to update names, ceremony time and embed URLs. Add WebP images to images/gallery/ and GitHub Actions will build the gallery.
  PRIVACY: Keep guest data and credentials out of this public repository.
 -->
 <meta charset="utf-8">
@@ -176,7 +176,7 @@ dialog::backdrop{background:var(--cream)}
     <div class="actions"><a class="button" href="#details">Wedding details</a><a class="button secondary" href="#rsvp">RSVP</a></div>
     </div>
     <figure class="hero-photo">
-      <img src="images/IMG_8836.webp" alt="Christopher and Elizabeth together beside an ivy-covered stone wall" width="1024" height="1536" fetchpriority="high">
+      <img src="images/hero/IMG_8836.webp" alt="Christopher and Elizabeth together beside an ivy-covered stone wall" width="1024" height="1536" fetchpriority="high">
     </figure>
   </div>
 </section>
@@ -187,12 +187,14 @@ dialog::backdrop{background:var(--cream)}
 <section class="section gallery-section" id="photos"><div class="wrap">
   <div class="section-head"><h2>Our favorite moments</h2><p class="muted">A few memories from our journey together.</p></div>
   <div class="photo-gallery">
-    <button class="photo-card" type="button" aria-label="Enlarge photo: Elizabeth embracing Christopher with her engagement ring visible"><img src="images/IMG_8832.webp" alt="Elizabeth embracing Christopher with her engagement ring visible" width="1536" height="1024" loading="lazy" decoding="async"></button>
-    <button class="photo-card" type="button" aria-label="Enlarge photo: Christopher kissing Elizabeth’s hand"><img src="images/IMG_8834.webp" alt="Christopher kissing Elizabeth’s hand" width="1024" height="1536" loading="lazy" decoding="async"></button>
-    <button class="photo-card" type="button" aria-label="Enlarge photo: Christopher and Elizabeth sitting together beneath grapevines"><img src="images/IMG_8838.webp" alt="Christopher and Elizabeth sitting together beneath grapevines" width="1024" height="1536" loading="lazy" decoding="async"></button>
-    <button class="photo-card" type="button" aria-label="Enlarge photo: Christopher and Elizabeth walking hand in hand beneath a stone pergola"><img src="images/IMG_8842.webp" alt="Christopher and Elizabeth walking hand in hand beneath a stone pergola" width="1536" height="1024" loading="lazy" decoding="async"></button>
-    <button class="photo-card" type="button" aria-label="Enlarge photo: Christopher and Elizabeth sharing a kiss on a garden path"><img src="images/IMG_8844.webp" alt="Christopher and Elizabeth sharing a kiss on a garden path" width="1024" height="1536" loading="lazy" decoding="async"></button>
-    <button class="photo-card" type="button" aria-label="Enlarge photo: Close-up of their hands and Elizabeth’s engagement ring"><img src="images/IMG_5175.webp" alt="Close-up of their hands and Elizabeth’s engagement ring" width="1430" height="1907" loading="lazy" decoding="async"></button>
+    <!-- GALLERY_START -->
+    <button class="photo-card" type="button" aria-label="Enlarge photo: Elizabeth embracing Christopher with her engagement ring visible"><img src="images/gallery/IMG_8832.webp" alt="Elizabeth embracing Christopher with her engagement ring visible" width="1536" height="1024" loading="lazy" decoding="async"></button>
+    <button class="photo-card" type="button" aria-label="Enlarge photo: Christopher kissing Elizabeth’s hand"><img src="images/gallery/IMG_8834.webp" alt="Christopher kissing Elizabeth’s hand" width="1024" height="1536" loading="lazy" decoding="async"></button>
+    <button class="photo-card" type="button" aria-label="Enlarge photo: Christopher and Elizabeth sitting together beneath grapevines"><img src="images/gallery/IMG_8838.webp" alt="Christopher and Elizabeth sitting together beneath grapevines" width="1024" height="1536" loading="lazy" decoding="async"></button>
+    <button class="photo-card" type="button" aria-label="Enlarge photo: Christopher and Elizabeth walking hand in hand beneath a stone pergola"><img src="images/gallery/IMG_8842.webp" alt="Christopher and Elizabeth walking hand in hand beneath a stone pergola" width="1536" height="1024" loading="lazy" decoding="async"></button>
+    <button class="photo-card" type="button" aria-label="Enlarge photo: Christopher and Elizabeth sharing a kiss on a garden path"><img src="images/gallery/IMG_8844.webp" alt="Christopher and Elizabeth sharing a kiss on a garden path" width="1024" height="1536" loading="lazy" decoding="async"></button>
+    <button class="photo-card" type="button" aria-label="Enlarge photo: Close-up of their hands and Elizabeth’s engagement ring"><img src="images/gallery/IMG_5175.webp" alt="Close-up of their hands and Elizabeth’s engagement ring" width="1430" height="1907" loading="lazy" decoding="async"></button>
+    <!-- GALLERY_END -->
   </div>
 </div></section>
 <section class="section" id="details"><div class="wrap">

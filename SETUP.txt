@@ -1,0 +1,31 @@
+STEWARD WEDDING WEBSITE v1.3.0
+Automatic gallery setup (one time)
+
+1. Extract this ZIP.
+2. Open your GitHub repository Settings > Pages. Under Source, choose GitHub Actions.
+   You do not need to select a suggested workflow.
+3. Upload index.html, build_gallery.py, and the images folder to the repository root.
+   Keep images/hero/IMG_8836.webp and the existing gallery images in their folders.
+4. Create .github/workflows/deploy.yml in the repository if the hidden .github
+   folder did not upload. Copy the contents of the included deploy.yml file.
+5. Commit all files to main. Check the Actions tab for "Build and deploy wedding website".
+   If necessary, choose that workflow > Run workflow > main.
+6. After deployment succeeds, refresh the existing wedding website URL.
+
+TO ADD OR REMOVE PHOTOS
+Upload WebP files to images/gallery/ (not the older images root).
+Delete photos from images/gallery/ to remove them from the site.
+The main invitation photo is images/hero/IMG_8836.webp.
+The site refreshes automatically after a commit to main.
+New gallery photos appear alphabetically after the original six.
+For useful photo descriptions, use meaningful filenames.
+Never upload a photo you do not want to be public. Old photos in repository
+history may still be available after deletion.
+
+LOCAL PREVIEW
+With Python 3 installed, run: python build_gallery.py
+Open _site/index.html in a browser to see the built gallery.
+The unbuilt index.html includes the original photos as a fallback.
+
+Older images directly in images/ can remain for now. The workflow ignores them.
+Only the built index.html plus images/hero and images/gallery are published.
