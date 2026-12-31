@@ -4,8 +4,8 @@
 <!--
  TITLE: The Steward Wedding Invitation
  AUTHOR: Christopher Steward P.h D.
- VERSION: 1.6.0 | 2026-12-31 14:51 CST
- DESCRIPTION: Mobile-friendly botanical wedding invitation with compact swipeable photo carousel, Survey123 RSVP and moderated ArcGIS guestbook.
+ VERSION: 1.7.0 | 2026-12-31 15:17 CST
+ DESCRIPTION: Mobile-friendly botanical wedding invitation with compact photo carousel, Survey123 RSVP, moderated guestbook, venue map and automatic NWS forecast.
  EDIT: Locate WEDDING_CONFIG near the bottom to update names, ceremony time and embed URLs. Add WebP images to images/gallery/ and GitHub Actions will build the gallery.
  PRIVACY: Keep private RSVP data and credentials out of this public repository. Connect the guestbook only to a separate public table containing approved, consented messages.
 -->
@@ -159,6 +159,18 @@ dialog::backdrop{background:var(--cream)}
 .guestbook-actions{text-align:center}
 @media(max-width:900px){nav .guestbook-nav{display:none}}
 @media(max-width:600px){.guestbook-grid{grid-template-columns:1fr}.guestbook-card{padding:22px}}
+/* Venue navigation and weather cards. */
+.venue-map{display:block}
+.map-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:18px}
+.map-note{text-align:center;margin:12px 0 0;font-size:.86rem}
+.weather{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);align-items:start}
+.weather-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+.weather-cell{padding:22px 10px;min-width:0}
+.weather-cell strong{font-size:clamp(1.35rem,2.4vw,1.9rem);overflow-wrap:anywhere}
+.weather-cell.wind strong{font-size:1.15rem}
+.weather-source{font-size:.83rem;margin:14px 0 0;color:var(--muted)}
+.weather-updated{font-size:.78rem;color:var(--muted);margin:10px 0 0}
+@media(max-width:760px){.weather{grid-template-columns:1fr}.map-actions .button{flex:1 1 150px}}
 </style>
 </head>
 <body>
@@ -230,17 +242,31 @@ dialog::backdrop{background:var(--cream)}
 </div></section>
 <section class="section location-section" id="location"><div class="wrap">
   <div class="section-head"><div class="eyebrow">Getting there</div><h2>Find your way to The Brim</h2><p class="muted">14150 NW Walker Rd, Kansas City, MO 64163</p></div>
-  <div class="map-placeholder" id="map-placeholder"><div><div class="pin" aria-hidden="true"></div><h3>Interactive wedding map</h3><p class="muted">Our venue map will be available here soon.</p><a class="button secondary" href="https://www.google.com/maps/search/?api=1&amp;query=14150%20NW%20Walker%20Rd%2C%20Kansas%20City%2C%20MO%2064163" target="_blank" rel="noopener noreferrer">Get directions ↗</a></div></div>
-  <iframe id="map-frame" class="map-frame" title="Interactive ArcGIS wedding venue map" loading="lazy" allowfullscreen hidden></iframe>
+  <iframe id="map-frame" class="map-frame venue-map" title="Interactive map of The Brim wedding venue" src="https://www.openstreetmap.org/export/embed.html?bbox=-94.706%2C39.325%2C-94.614%2C39.376&amp;layer=mapnik&amp;marker=39.35065%2C-94.66026" loading="lazy" allowfullscreen></iframe>
+  <div class="map-actions">
+    <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=The%20Brim%2C%2014150%20NW%20Walker%20Rd%2C%20Kansas%20City%2C%20MO%2064163" target="_blank" rel="noopener noreferrer">Get directions ↗</a>
+    <a class="button secondary" href="https://maps.apple.com/?daddr=14150%20NW%20Walker%20Rd%2C%20Kansas%20City%2C%20MO%2064163" target="_blank" rel="noopener noreferrer">Apple Maps ↗</a>
+    <a class="button secondary" href="https://www.thebrimkc.com/" target="_blank" rel="noopener noreferrer">Venue website ↗</a>
+  </div>
+  <p class="map-note muted">The map pin marks the reception building. Follow the venue address and onsite signs when arriving.</p>
 </div></section>
 <section class="section" id="weather"><div class="wrap">
-  <div class="section-head"><div class="eyebrow">Plan your day</div><h2>Wedding day weather</h2><p class="muted">Forecast for <span data-full-date>Sunday, April 11, 2027</span> at The Brim.</p></div>
-  <div class="weather"><div><div class="weather-mark" aria-hidden="true">☀</div><h3 id="weather-status">Forecast coming soon</h3><p class="muted" id="weather-note">A local forecast will appear here closer to the wedding date.</p><a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">National Weather Service ↗</a></div>
-  <div class="weather-grid" aria-label="Weather forecast not yet available">
-    <div class="weather-cell"><strong id="weather-high">—</strong><span>High temperature</span></div>
-    <div class="weather-cell"><strong id="weather-rain">—</strong><span>Rain chance</span></div>
-    <div class="weather-cell"><strong id="weather-wind">—</strong><span>Wind</span></div>
-  </div></div>
+  <div class="section-head"><div class="eyebrow">Plan your day</div><h2>Wedding day weather</h2><p class="muted"><span data-full-date>Sunday, April 11, 2027</span> at The Brim.</p></div>
+  <div class="weather">
+    <div>
+      <div class="weather-mark" aria-hidden="true" id="weather-mark">☀</div>
+      <h3 id="weather-status">Typical April 11 weather</h3>
+      <p class="muted" id="weather-note" role="status">Historical daily averages from Kansas City International Airport. These are not a forecast. The wedding day's NWS forecast will appear when it becomes available, within approximately seven days of the wedding.</p>
+      <p id="weather-updated" class="weather-updated" hidden></p>
+      <p class="weather-source"><a id="weather-source" href="https://www.weather.gov/eax/eaxclinormals" target="_blank" rel="noopener noreferrer">NWS daily climate normals ↗</a> · <a id="weather-forecast-link" href="https://forecast.weather.gov/MapClick.php?lat=39.35065&amp;lon=-94.66026" target="_blank" rel="noopener noreferrer">Full local forecast ↗</a></p>
+    </div>
+    <div class="weather-grid" id="weather-grid" aria-label="Historical climate averages">
+      <div class="weather-cell" id="weather-high-card"><strong id="weather-high">64°F</strong><span id="weather-high-label">Normal high</span></div>
+      <div class="weather-cell" id="weather-low-card"><strong id="weather-low">42°F</strong><span id="weather-low-label">Normal low</span></div>
+      <div class="weather-cell" id="weather-rain-card"><strong id="weather-rain">0.12 in</strong><span id="weather-rain-label">Normal daily precipitation</span></div>
+      <div class="weather-cell wind" id="weather-wind-card" hidden><strong id="weather-wind">Not available</strong><span id="weather-wind-label">Daytime wind</span></div>
+    </div>
+  </div>
 </div></section>
 <section class="section guestbook-section" id="guestbook"><div class="wrap">
   <div class="section-head"><h2>Words of Love</h2><p class="muted">Marriage advice, kind words and well-wishes from our favorite people.</p><div class="floral-divider" aria-hidden="true"><span>❦</span></div></div>
@@ -278,6 +304,9 @@ const WEDDING_CONFIG = {
   ceremonyTime: '',
   survey123EmbedUrl: 'https://survey123.arcgis.com/share/7ffecd063cff4b5395a144a64586f9df?embed=fullScreen&hide=navbar,footer',
   agolMapEmbedUrl: '',
+  venueLatitude: 39.35065,
+  venueLongitude: -94.66026,
+  venueTimeZone: 'America/Chicago',
   // Public, read-only table with approved messages only. Never use the RSVP layer.
   guestbookTableUrl: '',
   guestbookMessageField: 'message',
@@ -329,6 +358,150 @@ function loadEmbed(url, frameId, placeholderId) {
     document.getElementById(placeholderId).hidden = true
     return true
   } catch { return false }
+}
+
+/* Prefer the configured public AGOL map, otherwise retain the OSM venue map. */
+function setupVenueMap() {
+  const config = WEDDING_CONFIG
+  const frame = document.getElementById('map-frame')
+  if (config.agolMapEmbedUrl.trim()) {
+    try {
+      const url = new URL(config.agolMapEmbedUrl)
+      if (url.protocol === 'https:' && !url.username && !url.password) {
+        frame.src = url.href
+        frame.title = 'Interactive ArcGIS wedding venue map'
+      }
+    } catch { /* Keep the working OpenStreetMap fallback. */ }
+  } else {
+    const lat = config.venueLatitude
+    const lon = config.venueLongitude
+    const url = new URL('https://www.openstreetmap.org/export/embed.html')
+    url.search = new URLSearchParams({
+      bbox:[lon-.046,lat-.025,lon+.046,lat+.025].join(','),
+      layer:'mapnik',
+      marker:lat+','+lon
+    })
+    frame.src = url.href
+  }
+  const forecast = new URL('https://forecast.weather.gov/MapClick.php')
+  forecast.search = new URLSearchParams({lat:config.venueLatitude,lon:config.venueLongitude})
+  document.getElementById('weather-forecast-link').href = forecast.href
+}
+
+/* Get calendar dates in the venue time zone, independent of the guest's location. */
+function venueDate(value) {
+  const parts = new Intl.DateTimeFormat('en-CA',{
+    timeZone:WEDDING_CONFIG.venueTimeZone,year:'numeric',month:'2-digit',day:'2-digit'
+  }).formatToParts(new Date(value))
+  const date = Object.fromEntries(parts.map(part => [part.type,part.value]))
+  return date.year+'-'+date.month+'-'+date.day
+}
+
+/* Display climate normals until the exact wedding day enters the NWS forecast. */
+function setupWeddingWeather() {
+  const config = WEDDING_CONFIG
+  const element = id => document.getElementById(id)
+  const status = element('weather-status')
+  const note = element('weather-note')
+  const grid = element('weather-grid')
+  const source = element('weather-source')
+  const updated = element('weather-updated')
+  let loading = false
+  const normalDate = config.date.slice(5) === '04-11' && Math.abs(config.venueLatitude-39.35065)<.05 && Math.abs(config.venueLongitude+94.66026)<.05
+  const unavailable = 'Not available'
+  function setCard(key,value,label,visible=true) {
+    element('weather-'+key).textContent = value
+    element('weather-'+key+'-label').textContent = label
+    element('weather-'+key+'-card').hidden = !visible
+  }
+  function showNormals(message,finished=false) {
+    status.textContent = finished ? 'Historical wedding date' : (normalDate ? 'Typical April 11 weather' : 'Forecast coming soon')
+    note.textContent = normalDate
+      ? 'Historical daily averages from Kansas City International Airport, not a forecast. '+message
+      : message
+    grid.setAttribute('aria-label','Historical climate averages')
+    setCard('high',normalDate?'64°F':unavailable,'Normal high',normalDate)
+    setCard('low',normalDate?'42°F':unavailable,'Normal low',normalDate)
+    setCard('rain',normalDate?'0.12 in':unavailable,'Normal daily precipitation',normalDate)
+    setCard('wind',unavailable,'Daytime wind',false)
+    grid.hidden = !normalDate
+    source.textContent = 'NWS daily climate normals ↗'
+    source.href = 'https://www.weather.gov/eax/eaxclinormals'
+    source.hidden = !normalDate
+    updated.hidden = true
+    element('weather-mark').textContent = '☀'
+  }
+  const degree = period => period && Number.isFinite(period.temperature)
+    ? period.temperature+'°'+(period.temperatureUnit || 'F') : unavailable
+  function showForecast(day,night,properties) {
+    const active = day || night
+    const precipitation = active.probabilityOfPrecipitation?.value
+    status.textContent = day ? (day.shortForecast || 'Wedding day forecast') : 'Wedding night: '+(night.shortForecast || 'Forecast')
+    note.textContent = active.detailedForecast || 'National Weather Service forecast for the venue.'
+    grid.hidden = false
+    grid.setAttribute('aria-label',day?'Wedding day forecast':'Wedding night forecast')
+    setCard('high',degree(day),'Daytime high',!!day)
+    setCard('low',degree(night),'Overnight low after wedding',!!night)
+    setCard('rain',Number.isFinite(precipitation)?precipitation+'%':unavailable,day?'Daytime precipitation chance':'Nighttime precipitation chance')
+    const wind = [active.windDirection,active.windSpeed].filter(Boolean).join(' ')
+    setCard('wind',wind || unavailable,day?'Daytime wind':'Nighttime wind')
+    source.hidden = false
+    source.textContent = 'National Weather Service forecast ↗'
+    source.href = element('weather-forecast-link').href
+    const issued = new Date(properties.updateTime || properties.generatedAt || '')
+    updated.hidden = !Number.isFinite(issued.getTime())
+    if (!updated.hidden) updated.textContent = 'Forecast updated '+new Intl.DateTimeFormat('en-US',{
+      timeZone:config.venueTimeZone,month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'
+    }).format(issued)
+    const condition = (active.shortForecast || '').toLowerCase()
+    element('weather-mark').textContent = /thunder/.test(condition)?'⛈':/rain|shower/.test(condition)?'☂':/cloud|overcast/.test(condition)?'☁':'☀'
+  }
+  async function refreshWeather() {
+    if (loading) return
+    const today = venueDate(new Date())
+    const days = Math.round((Date.parse(config.date+'T00:00:00Z') - Date.parse(today+'T00:00:00Z')) / 86400000)
+    if (days < 0) {
+      showNormals('The wedding date has passed. A current forecast is not a historical observation.',true)
+      return
+    }
+    if (days > 7) {
+      showNormals('The wedding day forecast will appear automatically once the date is within the NWS seven-day forecast window.')
+      return
+    }
+
+    loading = true
+    const controller = new AbortController()
+    const timeout = setTimeout(() => controller.abort(),15000)
+    async function getJson(url) {
+      const response = await fetch(url,{signal:controller.signal,credentials:'omit',headers:{Accept:'application/geo+json'},cache:'no-store'})
+      if (!response.ok) throw new Error('NWS request failed')
+      return response.json()
+    }
+    try {
+      const lat = Number(config.venueLatitude).toFixed(4)
+      const lon = Number(config.venueLongitude).toFixed(4)
+      const point = await getJson('https://api.weather.gov/points/'+lat+','+lon)
+      const forecastUrl = new URL(point.properties.forecast)
+      if (forecastUrl.protocol !== 'https:' || forecastUrl.hostname !== 'api.weather.gov') throw new Error('Unexpected forecast service')
+      const data = await getJson(forecastUrl.href)
+      const periods = data.properties.periods
+      if (!Array.isArray(periods)) throw new Error('Forecast not available')
+      // Match the actual start date of NWS day/night periods, not their display name.
+      const matches = periods.filter(period => period.startTime && venueDate(period.startTime) === config.date)
+      const day = matches.find(period => period.isDaytime)
+      const night = matches.find(period => !period.isDaytime &&
+        Number(new Intl.DateTimeFormat('en-US',{timeZone:config.venueTimeZone,hour:'numeric',hourCycle:'h23'}).format(new Date(period.startTime))) >= 12)
+      if (day || night) showForecast(day,night,data.properties)
+      else showNormals('The National Weather Service has not issued a forecast for this date yet. Check back soon.')
+    } catch {
+      showNormals('The wedding day forecast is temporarily unavailable. Check the full local forecast or try again later.')
+    } finally {
+      clearTimeout(timeout)
+      loading = false
+    }
+  }
+  refreshWeather()
+  setInterval(() => { if (!document.hidden) refreshWeather() },30*60*1000)
 }
 
 /* Add a few decorative leaves and flowers to the invitation. */
@@ -591,7 +764,8 @@ applyDetails()
 updateCountdown()
 setInterval(updateCountdown,60000)
 addBotanicals()
-loadEmbed(WEDDING_CONFIG.agolMapEmbedUrl,'map-frame','map-placeholder')
+setupVenueMap()
+setupWeddingWeather()
 if (loadEmbed(WEDDING_CONFIG.survey123EmbedUrl,'survey-frame','rsvp-placeholder')) {
   document.getElementById('survey-link').href = 'https://arcg.is/1H09ua3'
   document.getElementById('survey-fallback').hidden = false
