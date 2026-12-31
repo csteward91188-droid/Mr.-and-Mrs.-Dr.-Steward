@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+ TITLE: The Steward Wedding Invitation
+ AUTHOR: Christopher Steward P.h D.
+ VERSION: 1.0.0 | 2026-12-31 10:58 CST
+ DESCRIPTION: Self-contained, mobile-friendly botanical wedding invitation for GitHub Pages.
+ EDIT: Locate WEDDING_CONFIG near the bottom to update names, ceremony time and embed URLs.
+ PRIVACY: Keep guest data and credentials out of this public repository.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f3eb">
+<meta name="robots" content="noindex,nofollow">
+<title>It's Finally Happening! | The Steward Wedding</title>
+<style>
+:root{--cream:#f8f5ed;--paper:#fffdf7;--ink:#293d31;--muted:#637363;--sage:#9bb49a;--olive:#4c6952;--pink:#f0c8c2;--gold:#ad8c60;--line:#dce2d4;--serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.6}
+button,a{touch-action:manipulation}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid #af765e;outline-offset:5px}
+[hidden]{display:none!important}
+.wrap{width:min(1120px,calc(100% - 48px));margin:auto}
+.eyebrow{font-size:.72rem;letter-spacing:.19em;text-transform:uppercase;font-weight:700;color:var(--olive)}
+h1,h2,h3,p{margin-top:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12}
+h1{font-size:clamp(3rem,7.5vw,6.7rem);letter-spacing:-.055em;margin:18px 0}
+h2{font-size:clamp(2.15rem,4vw,3.6rem);letter-spacing:-.035em;margin-bottom:14px}
+h3{font-size:1.65rem;margin-bottom:10px}
+p{margin-bottom:16px}
+.muted{color:var(--muted)}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 25px;background:var(--olive);color:#fff;text-decoration:none;border-radius:4px;border:1px solid var(--olive);font-size:.83rem;font-weight:700;letter-spacing:.04em;transition:background .2s,transform .2s}
+.button:hover{background:#354f3c;transform:translateY(-2px)}
+.button.secondary{background:transparent;color:var(--olive);border-color:#9fad99}
+.button.secondary:hover{background:#e8eee4}
+header{background:rgba(248,245,237,.97);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:72px}
+.brand{text-decoration:none;font:1.12rem var(--serif);white-space:nowrap}
+nav{display:flex;align-items:center;gap:24px;font-size:.79rem}
+nav a{text-decoration:none;color:var(--ink)}
+nav a:hover{text-decoration:underline}
+nav .button{min-height:40px;padding:8px 17px;color:white}
+.hero{position:relative;overflow:hidden;min-height:620px;display:grid;place-items:center;text-align:center;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 50% 36%,#fffdf7 0%,#f9f6ed 53%,#e9eee2 100%)}
+.hero-inner{position:relative;z-index:1;padding:72px 0 82px;max-width:850px}
+.hero .intro{font-family:var(--serif);font-size:clamp(1.2rem,2.3vw,1.65rem);font-style:italic;color:var(--olive);margin:0}
+.amp{font-style:italic;color:var(--gold);font-weight:400}
+.date-line{font-size:1rem;letter-spacing:.13em;text-transform:uppercase;margin:28px 0 8px}
+.venue-line{font-size:1.12rem;color:var(--muted);margin-bottom:28px}
+.floral-divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:23px auto;width:170px;color:var(--gold)}
+.floral-divider::before,.floral-divider::after{content:"";height:1px;background:#b8c7ac;flex:1}
+.floral-divider span{font-size:1.3rem}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.countdown-section{background:#e5ebdf;border-bottom:1px solid #d7e1d3;padding:30px 0}
+.countdown{display:flex;align-items:center;justify-content:center;gap:30px}
+.countdown-label{font-family:var(--serif);font-style:italic;font-size:1.35rem}
+.number{font:2.7rem/1 var(--serif);color:var(--olive);font-variant-numeric:tabular-nums}
+.countdown-unit{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;margin-top:4px}
+.time-box{text-align:center;min-width:82px}
+.section{padding:80px 0}
+.section-head{max-width:640px;margin:0 auto 36px;text-align:center}
+.section-head p:last-child{margin-bottom:0}
+.details-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.detail{border:1px solid var(--line);background:var(--paper);padding:34px 36px;border-radius:4px}
+.detail p:last-child{margin-bottom:0}
+.detail .eyebrow{margin-bottom:14px}
+.location-section{background:#eeeeE5;border-block:1px solid var(--line)}
+.map-frame,.embed-frame{width:100%;height:430px;border:1px solid var(--line);background:var(--paper);border-radius:5px}
+.embed-frame{height:760px}
+.map-placeholder{min-height:300px;border:1px dashed #a5b4a1;border-radius:5px;display:grid;place-items:center;text-align:center;padding:40px 20px;background:repeating-linear-gradient(44deg,transparent 0,transparent 70px,rgba(155,180,154,.10) 70px,rgba(155,180,154,.10) 72px),#f4f5ec}
+.map-placeholder .pin{width:38px;height:38px;background:var(--olive);border-radius:50% 50% 50% 0;transform:rotate(-45deg);margin:0 auto 24px;display:grid;place-items:center;box-shadow:0 7px 14px #293d3122}
+.pin::after{content:"";width:12px;height:12px;border-radius:50%;background:#f8f5ed}
+.weather{display:grid;grid-template-columns:1fr 1.3fr;gap:28px;align-items:center;border:1px solid var(--line);padding:38px;background:var(--paper);border-radius:5px}
+.weather-mark{font-size:3rem;color:var(--gold);line-height:1;margin-bottom:16px}
+.weather-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.weather-cell{background:#f0f3ea;border-radius:4px;text-align:center;padding:22px 6px;color:var(--olive)}
+.weather-cell strong{display:block;font:1.7rem var(--serif)}
+.weather-cell span{font-size:.73rem}
+.rsvp-section{background:#e4ecdf;border-block:1px solid #d5e0d2}
+.rsvp-placeholder{background:var(--paper);border:1px solid #cddacc;max-width:700px;margin:auto;padding:44px 24px;text-align:center;border-radius:5px}
+.rsvp-placeholder .eyebrow{color:var(--gold)}
+footer{text-align:center;padding:45px 24px 52px}
+footer p{margin:6px 0;font-size:.88rem;color:var(--muted)}
+footer .signoff{font-family:var(--serif);font-size:1.65rem;color:var(--ink)}
+/* Original CSS botanical accents. */
+.bouquet{position:absolute;width:250px;height:370px;pointer-events:none;opacity:.87}
+.bouquet.left{left:-22px;bottom:-25px;transform:rotate(-10deg)}
+.bouquet.right{right:-22px;top:-25px;transform:rotate(170deg)}
+.stem{position:absolute;left:51%;bottom:12%;height:80%;width:2px;background:#789175;transform-origin:bottom;transform:rotate(var(--r));border-radius:2px}
+.leaf{position:absolute;width:46px;height:21px;background:linear-gradient(30deg,#779577,#b1c7aa);border-radius:75% 0 75% 0;left:50%;top:var(--y);transform:translateX(var(--x)) rotate(var(--a));transform-origin:0 50%}
+.leaf.alt{background:linear-gradient(30deg,#8caa83,#d4dfbf)}
+.bloom{position:absolute;left:var(--x);top:var(--y);width:62px;height:62px;transform:rotate(var(--r));border-radius:50%;background:radial-gradient(circle,#b19a65 0 8%,#f5e4bc 9% 14%,transparent 15%),radial-gradient(ellipse at 50% 20%,#f1bbb9 0 22%,transparent 24%),radial-gradient(ellipse at 81% 42%,#edcac0 0 22%,transparent 24%),radial-gradient(ellipse at 68% 80%,#f2d6c6 0 22%,transparent 24%),radial-gradient(ellipse at 25% 72%,#edbfc1 0 22%,transparent 24%),radial-gradient(ellipse at 18% 35%,#f5d2ce 0 22%,transparent 24%)}
+.bloom.small{width:43px;height:43px;filter:hue-rotate(25deg)}
+/* Invitation envelope. The main page remains available if JavaScript is disabled. */
+dialog{border:0;padding:0;width:100%;max-width:none;height:100%;max-height:none;color:var(--ink);background:radial-gradient(ellipse at center,#fdf9ef 0%,#e8ede2 100%);overflow:auto}
+dialog::backdrop{background:var(--cream)}
+.cover{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:38px 20px;position:relative}
+.cover h2{font-size:clamp(2.4rem,6.4vw,4.6rem);margin:12px 0 9px}
+.cover p{margin-bottom:16px;color:var(--muted)}
+.cover .eyebrow{margin-bottom:4px}
+.envelope{position:relative;width:min(420px,85vw);aspect-ratio:1.58;margin:43px auto 32px;perspective:1100px;cursor:pointer;border:none;background:transparent;padding:0;isolation:isolate}
+.envelope-back,.envelope-front,.flap,.letter{position:absolute;inset:0;border-radius:5px}
+.envelope-back{background:#aabd9f;box-shadow:0 18px 45px #3c4b3933}
+.letter{z-index:1;inset:11% 10% 7%;background:#fffdf7;border:1px solid #e3d8c3;padding:20px 12px;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:transform .9s .42s ease;box-shadow:0 3px 8px #384a3b18}
+.letter strong{font:clamp(1.1rem,3.5vw,2rem) var(--serif);color:var(--olive)}
+.letter small{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;margin-top:10px}
+.envelope-front{z-index:2;background:linear-gradient(34deg,#b5c6a9 49.7%,#899f80 50%,transparent 50.5%),linear-gradient(-34deg,#c8d4bb 49.7%,#899f80 50%,transparent 50.5%);clip-path:polygon(0 0,50% 50%,100% 0,100% 100%,0 100%)}
+.flap{height:63%;background:linear-gradient(#cdd9c3,#a6ba9d);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .7s ease;z-index:3}
+.seal{position:absolute;z-index:4;top:51%;left:50%;width:55px;height:55px;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;background:#c69d83;color:#fff8eb;border:3px double #e2bd9e;box-shadow:0 3px 9px #3f3d3140;font:1.6rem var(--serif);transition:opacity .25s}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .seal{opacity:0}
+.envelope.open .letter{transform:translateY(-58%)}
+.cover .text-button{border:0;background:transparent;color:var(--olive);text-decoration:underline;margin-top:10px;padding:8px;font-size:.78rem}
+.cover .open-label{margin:0}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}.nav{min-height:64px;gap:10px}.brand{font-size:.98rem}nav{gap:12px}nav .nav-extra{display:none}nav .button{min-height:35px;padding:6px 12px}.hero{min-height:560px}.hero-inner{padding:76px 10px}.bouquet{width:160px;height:235px;opacity:.64}.bouquet.left{left:-46px;bottom:-20px}.bouquet.right{right:-46px;top:-20px}.stem{width:1.5px}.leaf{width:32px;height:15px}.bloom{width:45px;height:45px}.bloom.small{width:32px;height:32px}.countdown{gap:18px;flex-wrap:wrap}.countdown-label{width:100%;text-align:center}.time-box{min-width:59px}.number{font-size:2.3rem}.section{padding:58px 0}.details-grid,.weather{grid-template-columns:1fr}.detail{padding:25px}.weather{padding:23px}.map-frame{height:360px}.embed-frame{height:850px}.date-line{font-size:.83rem}.hero h1{font-size:clamp(3rem,10vw,5rem)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<dialog id="invitation-cover" aria-labelledby="cover-title">
+  <div class="cover">
+    <div class="eyebrow">You're invited</div>
+    <h2 id="cover-title">It's finally happening!</h2>
+    <p data-short-date>April 11, 2027</p>
+    <button class="envelope" id="open-envelope" type="button" aria-label="Open wedding invitation">
+      <span class="envelope-back"></span>
+      <span class="letter"><strong data-names>Partner One &amp; Partner Two</strong><small data-short-date>April 11, 2027</small></span>
+      <span class="envelope-front"></span><span class="flap"></span><span class="seal">S</span>
+    </button>
+    <p class="open-label">Tap the seal to open your invitation.</p>
+    <button class="text-button" id="skip-envelope" type="button">Skip animation</button>
+  </div>
+</dialog>
+<header><div class="wrap nav">
+  <a href="#home" class="brand">The Steward Wedding</a>
+  <nav aria-label="Wedding navigation">
+    <a href="#details" class="nav-extra">Details</a><a href="#location">Location</a><a href="#weather" class="nav-extra">Weather</a><a href="#rsvp" class="button">RSVP</a>
+  </nav>
+</div></header>
+<main id="main">
+<section class="hero" id="home">
+  <div class="bouquet left" aria-hidden="true"></div><div class="bouquet right" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <p class="intro">It's finally happening!</p>
+    <div class="floral-divider" aria-hidden="true"><span>❦</span></div>
+    <h1><span id="partner-one">Partner One</span><br><span class="amp">&amp;</span><br><span id="partner-two">Partner Two</span></h1>
+    <p class="date-line" data-full-date>Sunday, April 11, 2027</p>
+    <p class="venue-line">The Brim · Kansas City, Missouri</p>
+    <div class="actions"><a class="button" href="#details">Wedding details</a><a class="button secondary" href="#rsvp">RSVP</a></div>
+  </div>
+</section>
+<section class="countdown-section" aria-label="Wedding countdown"><div class="wrap countdown">
+  <span class="countdown-label" id="countdown-label">Counting down to our day</span>
+  <div class="time-box"><div class="number" id="days">---</div><div class="countdown-unit">Days</div></div>
+</div></section>
+<section class="section" id="details"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Save the date</div><h2>Join us for our wedding</h2><p class="muted">We can't wait to celebrate this day with you.</p></div>
+  <div class="details-grid">
+    <article class="detail"><div class="eyebrow">When</div><h3 data-full-date>Sunday, April 11, 2027</h3><p id="ceremony-time" class="muted">Ceremony time to be announced.</p></article>
+    <article class="detail"><div class="eyebrow">Where</div><h3>The Brim</h3><p>14150 NW Walker Rd<br>Kansas City, MO 64163</p><a href="https://www.thebrimkc.com/" target="_blank" rel="noopener noreferrer">Venue website ↗</a></article>
+  </div>
+</div></section>
+<section class="section location-section" id="location"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Getting there</div><h2>Find your way to The Brim</h2><p class="muted">14150 NW Walker Rd, Kansas City, MO 64163</p></div>
+  <div class="map-placeholder" id="map-placeholder"><div><div class="pin" aria-hidden="true"></div><h3>Interactive wedding map</h3><p class="muted">Our venue map will be available here soon.</p><a class="button secondary" href="https://www.google.com/maps/search/?api=1&amp;query=14150%20NW%20Walker%20Rd%2C%20Kansas%20City%2C%20MO%2064163" target="_blank" rel="noopener noreferrer">Get directions ↗</a></div></div>
+  <iframe id="map-frame" class="map-frame" title="Interactive ArcGIS wedding venue map" loading="lazy" allowfullscreen hidden></iframe>
+</div></section>
+<section class="section" id="weather"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Plan your day</div><h2>Wedding day weather</h2><p class="muted">Forecast for <span data-full-date>Sunday, April 11, 2027</span> at The Brim.</p></div>
+  <div class="weather"><div><div class="weather-mark" aria-hidden="true">☀</div><h3 id="weather-status">Forecast coming soon</h3><p class="muted" id="weather-note">A local forecast will appear here closer to the wedding date.</p><a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">National Weather Service ↗</a></div>
+  <div class="weather-grid" aria-label="Weather forecast not yet available">
+    <div class="weather-cell"><strong id="weather-high">—</strong><span>High temperature</span></div>
+    <div class="weather-cell"><strong id="weather-rain">—</strong><span>Rain chance</span></div>
+    <div class="weather-cell"><strong id="weather-wind">—</strong><span>Wind</span></div>
+  </div></div>
+</div></section>
+<section class="section rsvp-section" id="rsvp"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Celebrate with us</div><h2>Kindly RSVP</h2><p class="muted">We look forward to sharing our wedding day with you.</p></div>
+  <div class="rsvp-placeholder" id="rsvp-placeholder"><div class="eyebrow">Coming soon</div><h3>RSVP form</h3><p class="muted">Our RSVP form will open here once invitations are ready.</p></div>
+  <iframe id="survey-frame" class="embed-frame" title="Wedding RSVP form" loading="lazy" hidden></iframe>
+  <p id="survey-fallback" class="muted" hidden style="text-align:center;margin-top:16px">Trouble viewing the form? <a id="survey-link" target="_blank" rel="noopener noreferrer">Open RSVP in a new tab</a>.</p>
+</div></section>
+</main>
+<footer><div class="floral-divider" aria-hidden="true"><span>❦</span></div><p class="signoff" data-names>Partner One &amp; Partner Two</p><p><span data-short-date>April 11, 2027</span> · Kansas City, Missouri</p></footer>
+<script>
+'use strict'
+/* Edit wedding details here. Use public HTTPS embed URLs only. */
+const WEDDING_CONFIG = {
+  partnerOne: 'Partner One',
+  partnerTwo: 'Partner Two',
+  date: '2027-04-11',
+  ceremonyTime: '',
+  survey123EmbedUrl: '',
+  agolMapEmbedUrl: '',
+  showEnvelope: true
+}
+
+/* Apply names and ceremony time. */
+function applyDetails() {
+  const names = WEDDING_CONFIG.partnerOne + ' & ' + WEDDING_CONFIG.partnerTwo
+  document.getElementById('partner-one').textContent = WEDDING_CONFIG.partnerOne
+  document.getElementById('partner-two').textContent = WEDDING_CONFIG.partnerTwo
+  document.querySelectorAll('[data-names]').forEach(el => el.textContent = names)
+  const date = new Date(WEDDING_CONFIG.date + 'T12:00:00Z')
+  const format = options => new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',...options}).format(date)
+  const shortDate = format({month:'long',day:'numeric',year:'numeric'})
+  const fullDate = format({weekday:'long',month:'long',day:'numeric',year:'numeric'})
+  document.querySelectorAll('[data-short-date]').forEach(el => el.textContent = shortDate)
+  document.querySelectorAll('[data-full-date]').forEach(el => el.textContent = fullDate)
+  if (WEDDING_CONFIG.ceremonyTime.trim()) {
+    document.getElementById('ceremony-time').textContent = WEDDING_CONFIG.ceremonyTime
+  }
+}
+
+/* Count calendar days in the venue's time zone until the wedding. */
+function updateCountdown() {
+  const today = new Intl.DateTimeFormat('en-CA', {
+    timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'
+  }).formatToParts(new Date())
+  const parts = Object.fromEntries(today.map(p => [p.type,p.value]))
+  const start = Date.UTC(+parts.year,+parts.month-1,+parts.day)
+  const target = Date.parse(WEDDING_CONFIG.date + 'T00:00:00Z')
+  const diff = Math.round((target - start) / 86400000)
+  document.getElementById('days').textContent = Math.max(0,diff)
+  if (diff === 0) document.getElementById('countdown-label').textContent = 'Today is the day!'
+  if (diff < 0) document.getElementById('countdown-label').textContent = 'Celebrating our wedding'
+}
+
+/* Load public embeds after their URLs are configured. */
+function loadEmbed(url, frameId, placeholderId) {
+  if (!url.trim()) return false
+  try {
+    const parsed = new URL(url)
+    if (parsed.protocol !== 'https:') return false
+    const frame = document.getElementById(frameId)
+    frame.src = parsed.href
+    frame.hidden = false
+    document.getElementById(placeholderId).hidden = true
+    return true
+  } catch { return false }
+}
+
+/* Add a few decorative leaves and flowers to the invitation. */
+function addBotanicals() {
+  document.querySelectorAll('.bouquet').forEach(container => {
+    ;[-29,-10,12,29].forEach(angle => {
+      const stem = document.createElement('span')
+      stem.className = 'stem'
+      stem.style.setProperty('--r',angle+'deg')
+      ;[15,35,55,72].forEach((y,i) => {
+        const leaf = document.createElement('span')
+        leaf.className = 'leaf' + (i%2?' alt':'')
+        leaf.style.setProperty('--y',y+'%')
+        leaf.style.setProperty('--x',i%2?'-95%':'0%')
+        leaf.style.setProperty('--a',i%2?'22deg':'-30deg')
+        stem.append(leaf)
+      })
+      container.append(stem)
+    })
+    ;[[25,10,12],[53,23,-10],[6,43,28],[63,49,0]].forEach(([x,y,r],i) => {
+      const flower = document.createElement('span')
+      flower.className = 'bloom'+(i%2?' small':'')
+      flower.style.setProperty('--x',x+'%')
+      flower.style.setProperty('--y',y+'%')
+      flower.style.setProperty('--r',r+'deg')
+      container.append(flower)
+    })
+  })
+}
+
+/* Reveal the invitation with a dismissible envelope animation. */
+function setupEnvelope() {
+  const dialog = document.getElementById('invitation-cover')
+  const envelope = document.getElementById('open-envelope')
+  const skip = document.getElementById('skip-envelope')
+  if (!WEDDING_CONFIG.showEnvelope || typeof dialog.showModal !== 'function') return
+  let timer
+  const reveal = () => {
+    clearTimeout(timer)
+    if (dialog.open) dialog.close()
+  }
+  envelope.addEventListener('click',() => {
+    envelope.classList.add('open')
+    envelope.disabled = true
+    timer = setTimeout(reveal,matchMedia('(prefers-reduced-motion: reduce)').matches?0:1350)
+  },{once:true})
+  skip.addEventListener('click',reveal)
+  dialog.addEventListener('close',() => {
+    clearTimeout(timer)
+    document.getElementById('home').scrollIntoView({behavior:'instant'})
+    document.querySelector('.brand').focus({preventScroll:true})
+  })
+  dialog.showModal()
+}
+
+applyDetails()
+updateCountdown()
+setInterval(updateCountdown,60000)
+addBotanicals()
+loadEmbed(WEDDING_CONFIG.agolMapEmbedUrl,'map-frame','map-placeholder')
+if (loadEmbed(WEDDING_CONFIG.survey123EmbedUrl,'survey-frame','rsvp-placeholder')) {
+  document.getElementById('survey-link').href = WEDDING_CONFIG.survey123EmbedUrl
+  document.getElementById('survey-fallback').hidden = false
+}
+setupEnvelope()
+</script>
+</body>
+</html>
