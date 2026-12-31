@@ -9,8 +9,8 @@ Sunday, April 11, 2027 · The Brim · Kansas City, Missouri
 <!--
 TITLE: Steward Wedding Website Documentation
 AUTHOR: Christopher Steward P.h D.
-VERSION: 1.6.0
-UPDATED: 2026-12-31 15:07 CST
+VERSION: 1.7.0
+UPDATED: 2026-12-31 15:18 CST
 DESCRIPTION: Setup, maintenance and troubleshooting for the wedding invitation.
 -->
 
@@ -25,8 +25,8 @@ A mobile-friendly wedding invitation hosted on GitHub Pages. The website contain
 | Automatic photo conversion and deployment | Included |
 | Survey123 RSVP form | Configured |
 | Words of Love guestbook | Ready for a public approved-message table |
-| ArcGIS Online venue map | Placeholder |
-| Wedding day weather | Placeholder |
+| Interactive venue map | OpenStreetMap included, optional public AGOL map |
+| Wedding day weather | NWS climate normals now, automatic NWS date-specific forecast within its forecast horizon |
 
 ## Repository structure
 
@@ -51,7 +51,7 @@ GitHub Actions generates the published website in a temporary `_site/` directory
 
 | File | Version | Purpose |
 |---|---|---|
-| `index.html` | 1.6.0 | Invitation, responsive carousel, lightbox, RSVP and guestbook |
+| `index.html` | 1.7.0 | Invitation, carousel, RSVP, guestbook, venue map and weather |
 | `build_gallery.py` | 1.5.0 | Converts and validates gallery photos, generates image cards and stages the website |
 | `.github/workflows/deploy.yml` | 1.5.0 | Automates photo conversion, saves converted files and deploys GitHub Pages |
 
@@ -107,7 +107,9 @@ Open `index.html` and locate the `WEDDING_CONFIG` object near the script section
 | `date` | Wedding date in YYYY-MM-DD format |
 | `ceremonyTime` | Display text for the ceremony time |
 | `survey123EmbedUrl` | Public Survey123 embed link |
-| `agolMapEmbedUrl` | Public ArcGIS web map embed link |
+| `agolMapEmbedUrl` | Optional public ArcGIS web map embed link |
+| `venueLatitude`, `venueLongitude` | Venue coordinates for the map and NWS point forecast |
+| `venueTimeZone` | Time zone for selecting the exact forecast date |
 | `guestbookTableUrl` | Public approved-message table REST URL |
 | `guestbookMessageField` | Text field containing approved well-wishes |
 | `guestbookNameField` | Text field containing approved display names |
@@ -140,9 +142,23 @@ The guestbook refreshes every two minutes while the page is visible. It displays
 
 ## Venue map and weather
 
-The venue is [The Brim](https://www.thebrimkc.com/) in Kansas City, Missouri. Set `agolMapEmbedUrl` to the HTTPS embed URL of a public ArcGIS Online map when it is ready. The current map placeholder provides a directions link.
+The venue is [The Brim](https://www.thebrimkc.com/) at 14150 NW Walker Rd, Kansas City, MO 64163. The site includes an interactive OpenStreetMap embed centered near the reception building (39.35065, -94.66026), directions links for Google and Apple Maps, and a venue website link.
 
-The weather section is currently a placeholder. A wedding-day forecast integration still needs to be implemented. Actual date-specific forecasts will be more useful closer to April 11, 2027.
+To replace the map with your own ArcGIS Online web map, share it publicly and copy its HTTPS embed URL into `agolMapEmbedUrl`. Leave that setting blank to retain OpenStreetMap. A map that requires an ArcGIS login will not work for all guests.
+
+The weather section displays NWS Kansas City International Airport daily climate normals for April 11 until the actual wedding date enters the NWS forecast window:
+
+| Historical average | Value |
+|---|---|
+| Normal high | 64°F |
+| Normal low | 42°F |
+| Normal daily precipitation amount | 0.12 in |
+
+Source: [NWS Kansas City daily climate normals](https://www.weather.gov/eax/eaxclinormals), KMCI, April 11. These are historical averages, not a prediction or precipitation probability.
+
+Within seven days of the wedding (starting April 4, 2027), the website checks the [NWS public forecast API](https://www.weather.gov/documentation/services-web-api). When the wedding day appears in the forecast, the section automatically displays the daytime high, precipitation chance, winds, forecast description and overnight low after the wedding when available. It checks for updates every 30 minutes while the page is visible.
+
+Missing forecast fields remain unavailable. If the forecast is not yet issued or the service fails, the section returns to climate normals and links to the full NWS forecast. No API key, scheduled notebook or manual GitHub deployment is required for weather updates. After the wedding date passes the site returns to historical climate averages, not historical observations.
 
 ## Optional local preview
 
@@ -169,6 +185,7 @@ Open `_site/index.html` in a browser. This local preview command does not remove
 
 ## Version history
 
+- **1.7.0:** Added an interactive venue map, directions, historical daily climate normals and automatic wedding-day NWS forecasts.
 - **1.6.0:** Replaced the long gallery grid with a responsive swipeable carousel, navigation arrows and photo position indicator.
 - **1.5.0:** Added automatic JPG, JPEG and PNG conversion, WebP optimization, image validation and verified original replacement.
 - **1.4.0:** Added the Words of Love guestbook with a public approved-message table integration.
