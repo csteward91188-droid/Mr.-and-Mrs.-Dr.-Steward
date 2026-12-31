@@ -4,9 +4,9 @@
 <!--
  TITLE: The Steward Wedding Invitation
  AUTHOR: Christopher Steward P.h D.
- VERSION: 1.1.0 | 2026-12-31 12:39 CST
- DESCRIPTION: Self-contained, mobile-friendly botanical wedding invitation for GitHub Pages.
- EDIT: Locate WEDDING_CONFIG near the bottom to update names, ceremony time and embed URLs.
+ VERSION: 1.2.0 | 2026-12-31 12:54 CST
+ DESCRIPTION: Mobile-friendly botanical wedding invitation with engagement photos, gallery and Survey123 RSVP.
+ EDIT: Locate WEDDING_CONFIG near the bottom to update names, ceremony time and embed URLs. Keep the images folder beside index.html.
  PRIVACY: Keep guest data and credentials out of this public repository.
 -->
 <meta charset="utf-8">
@@ -117,6 +117,29 @@ dialog::backdrop{background:var(--cream)}
 .cover .open-label{margin:0}
 @media(max-width:760px){.wrap{width:calc(100% - 32px)}.nav{min-height:64px;gap:10px}.brand{font-size:.98rem}nav{gap:12px}nav .nav-extra{display:none}nav .button{min-height:35px;padding:6px 12px}.hero{min-height:560px}.hero-inner{padding:76px 10px}.bouquet{width:160px;height:235px;opacity:.64}.bouquet.left{left:-46px;bottom:-20px}.bouquet.right{right:-46px;top:-20px}.stem{width:1.5px}.leaf{width:32px;height:15px}.bloom{width:45px;height:45px}.bloom.small{width:32px;height:32px}.countdown{gap:18px;flex-wrap:wrap}.countdown-label{width:100%;text-align:center}.time-box{min-width:59px}.number{font-size:2.3rem}.section{padding:58px 0}.details-grid,.weather{grid-template-columns:1fr}.detail{padding:25px}.weather{padding:23px}.map-frame{height:360px}.embed-frame{height:850px}.date-line{font-size:.83rem}.hero h1{font-size:clamp(3rem,10vw,5rem)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Engagement portrait and responsive photo gallery. */
+.hero-inner{max-width:1120px;display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,.86fr);gap:clamp(30px,5vw,72px);align-items:center;padding:64px 0}
+.hero-copy{min-width:0;text-align:center}
+.hero h1{font-size:clamp(2.8rem,4.6vw,4.8rem);line-height:1.1;overflow-wrap:break-word}
+.hero-photo{margin:0;position:relative;padding:10px;border:1px solid #aebfa6;border-radius:230px 230px 12px 12px;background:#fffdf7;box-shadow:0 14px 35px #293d311c}
+.hero-photo img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:220px 220px 6px 6px}
+.gallery-section{background:#fffdf7;border-bottom:1px solid var(--line)}
+.photo-gallery{columns:3;column-gap:18px;max-width:1060px;margin:auto}
+.photo-card{display:block;width:100%;padding:0;border:6px solid #fff;background:#fff;margin:0 0 18px;break-inside:avoid;box-shadow:0 3px 16px #293d3115;border-radius:4px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.photo-card img{display:block;width:100%;height:auto}
+.photo-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px #293d3127}
+.photo-lightbox{position:fixed;inset:0;background:#1e3028f5;width:100%;height:100%;max-height:100%;margin:0;overflow:auto;color:#fff}
+.photo-lightbox::backdrop{background:#1e3028}
+.lightbox-content{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 16px;gap:12px}
+.lightbox-image{max-width:min(95vw,1200px);max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px);width:auto;height:auto;object-fit:contain}
+.lightbox-controls{display:flex;align-items:center;justify-content:center;gap:18px}
+.lightbox-controls button,.lightbox-close{border:1px solid #cad6c2;border-radius:4px;background:#324b3b;color:#fff;min-height:44px;padding:8px 18px}
+.lightbox-close{align-self:flex-end}
+#photo-position{min-width:64px;text-align:center;font-size:.86rem}
+@media(max-width:760px){.hero-inner{grid-template-columns:1fr;gap:32px;padding:55px 8px 48px}.hero h1{font-size:clamp(2.7rem,9vw,4.4rem)}.hero-photo{width:min(79vw,374px);margin:auto;padding:7px}.photo-gallery{columns:2;column-gap:10px}.photo-card{border-width:4px;margin-bottom:10px}.lightbox-controls{gap:10px}.lightbox-controls button{padding:8px 12px}}
+@media(max-width:330px){.photo-gallery{columns:1}}
+
 </style>
 </head>
 <body>
@@ -137,24 +160,40 @@ dialog::backdrop{background:var(--cream)}
 <header><div class="wrap nav">
   <a href="#home" class="brand">The Steward Wedding</a>
   <nav aria-label="Wedding navigation">
-    <a href="#details" class="nav-extra">Details</a><a href="#location">Location</a><a href="#weather" class="nav-extra">Weather</a><a href="#rsvp" class="button">RSVP</a>
+    <a href="#details" class="nav-extra">Details</a><a href="#photos" class="nav-extra">Photos</a><a href="#location">Location</a><a href="#weather" class="nav-extra">Weather</a><a href="#rsvp" class="button">RSVP</a>
   </nav>
 </div></header>
 <main id="main">
 <section class="hero" id="home">
   <div class="bouquet left" aria-hidden="true"></div><div class="bouquet right" aria-hidden="true"></div>
   <div class="wrap hero-inner">
+    <div class="hero-copy">
     <p class="intro">It's finally happening!</p>
     <div class="floral-divider" aria-hidden="true"><span>❦</span></div>
     <h1><span id="partner-one">Dr. Christopher Steward</span><br><span class="amp">&amp;</span><br><span id="partner-two">Elizabeth Barry</span></h1>
     <p class="date-line" data-full-date>Sunday, April 11, 2027</p>
     <p class="venue-line">The Brim · Kansas City, Missouri</p>
     <div class="actions"><a class="button" href="#details">Wedding details</a><a class="button secondary" href="#rsvp">RSVP</a></div>
+    </div>
+    <figure class="hero-photo">
+      <img src="images/IMG_8836.webp" alt="Christopher and Elizabeth together beside an ivy-covered stone wall" width="1024" height="1536" fetchpriority="high">
+    </figure>
   </div>
 </section>
 <section class="countdown-section" aria-label="Wedding countdown"><div class="wrap countdown">
   <span class="countdown-label" id="countdown-label">Counting down to our day</span>
   <div class="time-box"><div class="number" id="days">---</div><div class="countdown-unit">Days</div></div>
+</div></section>
+<section class="section gallery-section" id="photos"><div class="wrap">
+  <div class="section-head"><h2>Our favorite moments</h2><p class="muted">A few memories from our journey together.</p></div>
+  <div class="photo-gallery">
+    <button class="photo-card" type="button" aria-label="Enlarge photo: Elizabeth embracing Christopher with her engagement ring visible"><img src="images/IMG_8832.webp" alt="Elizabeth embracing Christopher with her engagement ring visible" width="1536" height="1024" loading="lazy" decoding="async"></button>
+    <button class="photo-card" type="button" aria-label="Enlarge photo: Christopher kissing Elizabeth’s hand"><img src="images/IMG_8834.webp" alt="Christopher kissing Elizabeth’s hand" width="1024" height="1536" loading="lazy" decoding="async"></button>
+    <button class="photo-card" type="button" aria-label="Enlarge photo: Christopher and Elizabeth sitting together beneath grapevines"><img src="images/IMG_8838.webp" alt="Christopher and Elizabeth sitting together beneath grapevines" width="1024" height="1536" loading="lazy" decoding="async"></button>
+    <button class="photo-card" type="button" aria-label="Enlarge photo: Christopher and Elizabeth walking hand in hand beneath a stone pergola"><img src="images/IMG_8842.webp" alt="Christopher and Elizabeth walking hand in hand beneath a stone pergola" width="1536" height="1024" loading="lazy" decoding="async"></button>
+    <button class="photo-card" type="button" aria-label="Enlarge photo: Christopher and Elizabeth sharing a kiss on a garden path"><img src="images/IMG_8844.webp" alt="Christopher and Elizabeth sharing a kiss on a garden path" width="1024" height="1536" loading="lazy" decoding="async"></button>
+    <button class="photo-card" type="button" aria-label="Enlarge photo: Close-up of their hands and Elizabeth’s engagement ring"><img src="images/IMG_5175.webp" alt="Close-up of their hands and Elizabeth’s engagement ring" width="1430" height="1907" loading="lazy" decoding="async"></button>
+  </div>
 </div></section>
 <section class="section" id="details"><div class="wrap">
   <div class="section-head"><div class="eyebrow">Save the date</div><h2>Join us for our wedding</h2><p class="muted">We can't wait to celebrate this day with you.</p></div>
@@ -184,6 +223,18 @@ dialog::backdrop{background:var(--cream)}
   <p id="survey-fallback" class="muted" hidden style="text-align:center;margin-top:16px">Trouble viewing the form? <a id="survey-link" target="_blank" rel="noopener noreferrer">Open RSVP in a new tab</a>.</p>
 </div></section>
 </main>
+<dialog id="photo-lightbox" class="photo-lightbox" aria-label="Engagement photo viewer">
+  <div class="lightbox-content">
+    <button type="button" class="lightbox-close" id="photo-close">Close ×</button>
+    <img id="photo-enlarged" class="lightbox-image" alt="">
+    <div class="lightbox-controls">
+      <button type="button" id="photo-prev" aria-label="Previous photo">← Previous</button>
+      <span id="photo-position" aria-live="polite"></span>
+      <button type="button" id="photo-next" aria-label="Next photo">Next →</button>
+    </div>
+  </div>
+</dialog>
+
 <footer><div class="floral-divider" aria-hidden="true"><span>❦</span></div><p class="signoff" data-names>Dr. Christopher Steward &amp; Elizabeth Barry</p><p><span data-short-date>April 11, 2027</span> · Kansas City, Missouri</p></footer>
 <script>
 'use strict'
@@ -296,6 +347,44 @@ function setupEnvelope() {
   dialog.showModal()
 }
 
+/* Open gallery photos at their full aspect ratio. */
+function setupGallery() {
+  const cards = Array.from(document.querySelectorAll('.photo-card'))
+  const dialog = document.getElementById('photo-lightbox')
+  const enlarged = document.getElementById('photo-enlarged')
+  let selected = 0
+  let opener = null
+  function showPhoto(index) {
+    selected = (index + cards.length) % cards.length
+    const photo = cards[selected].querySelector('img')
+    enlarged.src = photo.currentSrc || photo.src
+    enlarged.alt = photo.alt
+    document.getElementById('photo-position').textContent = (selected + 1) + ' / ' + cards.length
+  }
+  if (!cards.length) return
+  cards.forEach((card,index) => card.addEventListener('click',() => {
+    opener = card
+    if (typeof dialog.showModal !== 'function') {
+      window.open(card.querySelector('img').src,'_blank','noopener')
+      return
+    }
+    showPhoto(index)
+    dialog.showModal()
+  }))
+  document.getElementById('photo-prev').addEventListener('click',() => showPhoto(selected-1))
+  document.getElementById('photo-next').addEventListener('click',() => showPhoto(selected+1))
+  document.getElementById('photo-close').addEventListener('click',() => dialog.close())
+  dialog.addEventListener('keydown',event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault()
+      showPhoto(selected + (event.key === 'ArrowLeft' ? -1 : 1))
+    }
+  })
+  dialog.addEventListener('close',() => {
+    if (opener) opener.focus({preventScroll:true})
+  })
+}
+
 applyDetails()
 updateCountdown()
 setInterval(updateCountdown,60000)
@@ -305,6 +394,7 @@ if (loadEmbed(WEDDING_CONFIG.survey123EmbedUrl,'survey-frame','rsvp-placeholder'
   document.getElementById('survey-link').href = 'https://arcg.is/1H09ua3'
   document.getElementById('survey-fallback').hidden = false
 }
+setupGallery()
 setupEnvelope()
 </script>
 </body>
