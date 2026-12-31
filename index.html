@@ -4,10 +4,10 @@
 <!--
  TITLE: The Steward Wedding Invitation
  AUTHOR: Christopher Steward P.h D.
- VERSION: 1.3.0 | 2026-12-31 13:20 CST
- DESCRIPTION: Mobile-friendly botanical wedding invitation with automatic photo gallery and Survey123 RSVP.
+ VERSION: 1.4.0 | 2026-12-31 13:28 CST
+ DESCRIPTION: Mobile-friendly botanical wedding invitation with automatic photo gallery, Survey123 RSVP and moderated ArcGIS guestbook.
  EDIT: Locate WEDDING_CONFIG near the bottom to update names, ceremony time and embed URLs. Add WebP images to images/gallery/ and GitHub Actions will build the gallery.
- PRIVACY: Keep guest data and credentials out of this public repository.
+ PRIVACY: Keep private RSVP data and credentials out of this public repository. Connect the guestbook only to a separate public table containing approved, consented messages.
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -140,6 +140,17 @@ dialog::backdrop{background:var(--cream)}
 @media(max-width:760px){.hero-inner{grid-template-columns:1fr;gap:32px;padding:55px 8px 48px}.hero h1{font-size:clamp(2.7rem,9vw,4.4rem)}.hero-photo{width:min(79vw,374px);margin:auto;padding:7px}.photo-gallery{columns:2;column-gap:10px}.photo-card{border-width:4px;margin-bottom:10px}.lightbox-controls{gap:10px}.lightbox-controls button{padding:8px 12px}}
 @media(max-width:330px){.photo-gallery{columns:1}}
 
+/* Approved guestbook messages. */
+.guestbook-section{background:#f3f0e6;border-top:1px solid var(--line)}
+.guestbook-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;max-width:1000px;margin:0 auto 28px}
+.guestbook-card{margin:0;min-width:0;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--sage);border-radius:5px;padding:26px 28px;box-shadow:0 4px 14px #293d310c;display:flex;flex-direction:column}
+.guestbook-card::before{content:"“";font:3.2rem/.8 var(--serif);color:var(--gold)}
+.guestbook-card p{font:1.16rem/1.6 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 20px}
+.guestbook-card cite{font:700 .83rem var(--sans);color:var(--olive);font-style:normal;overflow-wrap:anywhere;margin-top:auto}
+.guestbook-status{text-align:center;color:var(--muted);max-width:560px;margin:0 auto 24px}
+.guestbook-actions{text-align:center}
+@media(max-width:900px){nav .guestbook-nav{display:none}}
+@media(max-width:600px){.guestbook-grid{grid-template-columns:1fr}.guestbook-card{padding:22px}}
 </style>
 </head>
 <body>
@@ -160,7 +171,7 @@ dialog::backdrop{background:var(--cream)}
 <header><div class="wrap nav">
   <a href="#home" class="brand">The Steward Wedding</a>
   <nav aria-label="Wedding navigation">
-    <a href="#details" class="nav-extra">Details</a><a href="#photos" class="nav-extra">Photos</a><a href="#location">Location</a><a href="#weather" class="nav-extra">Weather</a><a href="#rsvp" class="button">RSVP</a>
+    <a href="#details" class="nav-extra">Details</a><a href="#photos" class="nav-extra">Photos</a><a href="#location">Location</a><a href="#weather" class="nav-extra">Weather</a><a href="#guestbook" class="nav-extra guestbook-nav">Guestbook</a><a href="#rsvp" class="button">RSVP</a>
   </nav>
 </div></header>
 <main id="main">
@@ -218,6 +229,12 @@ dialog::backdrop{background:var(--cream)}
     <div class="weather-cell"><strong id="weather-wind">—</strong><span>Wind</span></div>
   </div></div>
 </div></section>
+<section class="section guestbook-section" id="guestbook"><div class="wrap">
+  <div class="section-head"><h2>Words of Love</h2><p class="muted">Marriage advice, kind words and well-wishes from our favorite people.</p><div class="floral-divider" aria-hidden="true"><span>❦</span></div></div>
+  <div id="guestbook-messages" class="guestbook-grid" aria-label="Approved guestbook messages" hidden></div>
+  <p id="guestbook-status" class="guestbook-status" role="status">Approved messages will appear here soon.</p>
+  <div class="guestbook-actions"><a class="button secondary" href="#rsvp">Leave a well-wish</a></div>
+</div></section>
 <section class="section rsvp-section" id="rsvp"><div class="wrap">
   <div class="section-head"><div class="eyebrow">Celebrate with us</div><h2>Kindly RSVP</h2><p class="muted">We look forward to sharing our wedding day with you.</p></div>
   <div class="rsvp-placeholder" id="rsvp-placeholder"><div class="eyebrow">Coming soon</div><h3>RSVP form</h3><p class="muted">Our RSVP form will open here once invitations are ready.</p></div>
@@ -248,6 +265,11 @@ const WEDDING_CONFIG = {
   ceremonyTime: '',
   survey123EmbedUrl: 'https://survey123.arcgis.com/share/7ffecd063cff4b5395a144a64586f9df?embed=fullScreen&hide=navbar,footer',
   agolMapEmbedUrl: '',
+  // Public, read-only table with approved messages only. Never use the RSVP layer.
+  guestbookTableUrl: '',
+  guestbookMessageField: 'message',
+  guestbookNameField: 'display_name',
+  guestbookObjectIdField: 'OBJECTID',
   showEnvelope: true
 }
 
@@ -349,6 +371,118 @@ function setupEnvelope() {
   dialog.showModal()
 }
 
+/* Fetch only the public guestbook fields and render them as plain text. */
+function setupGuestbook() {
+  const config = WEDDING_CONFIG
+  const grid = document.getElementById('guestbook-messages')
+  const status = document.getElementById('guestbook-status')
+  const emptyMessage = 'Approved messages will appear here soon.'
+  if (!config.guestbookTableUrl.trim()) return
+
+  let endpoint
+  try {
+    endpoint = new URL(config.guestbookTableUrl.trim())
+    if (endpoint.protocol !== 'https:' || endpoint.username || endpoint.password ||
+        endpoint.search || endpoint.hash || !/\/FeatureServer\/\d+\/?$/i.test(endpoint.pathname)) {
+      throw new Error('Expected a public FeatureServer table URL')
+    }
+    endpoint.pathname = endpoint.pathname.replace(/\/$/,'') + '/query'
+    if (![config.guestbookMessageField,config.guestbookNameField,config.guestbookObjectIdField]
+        .every(field => /^[A-Za-z_][A-Za-z0-9_]*$/.test(field))) {
+      throw new Error('Invalid guestbook field name')
+    }
+  } catch {
+    status.textContent = 'Guestbook messages are not available yet.'
+    return
+  }
+
+  let loading = false
+  let lastRendered = null
+  async function refreshGuestbook() {
+    if (loading) return
+    loading = true
+    const controller = new AbortController()
+    const timeout = setTimeout(() => controller.abort(),20000)
+    try {
+      const messages = []
+      const pageSize = 100
+      const seen = new Set()
+      // Request pages in newest-first order, up to 2,000 records per refresh.
+      for (let offset = 0; offset < 2000;) {
+        const url = new URL(endpoint)
+        url.search = new URLSearchParams({
+          f:'json',
+          where:'1=1',
+          outFields:[config.guestbookMessageField,config.guestbookNameField,config.guestbookObjectIdField].join(','),
+          returnGeometry:'false',
+          orderByFields:config.guestbookObjectIdField + ' DESC',
+          resultOffset:String(offset),
+          resultRecordCount:String(pageSize)
+        })
+        const response = await fetch(url,{signal:controller.signal,credentials:'omit',cache:'no-store'})
+        if (!response.ok) throw new Error('Guestbook request failed')
+        const data = await response.json()
+        if (data.error || !Array.isArray(data.features)) throw new Error('Guestbook service unavailable')
+        for (const feature of data.features) {
+          const attributes = feature.attributes || {}
+          const id = attributes[config.guestbookObjectIdField]
+          if (id == null || seen.has(id)) continue
+          seen.add(id)
+          const message = attributes[config.guestbookMessageField]
+          const name = attributes[config.guestbookNameField]
+          if (typeof message !== 'string' || !message.trim()) continue
+          messages.push({
+            text:message.trim(),
+            name:typeof name === 'string' && name.trim() ? name.trim() : ''
+          })
+        }
+        if (data.exceededTransferLimit !== true && data.features.length < pageSize) break
+        if (!data.features.length) break
+        offset += data.features.length
+      }
+
+      // Avoid replacing an unchanged guestbook during background refreshes.
+      const snapshot = JSON.stringify(messages)
+      if (snapshot !== lastRendered) {
+        const fragment = document.createDocumentFragment()
+        for (const message of messages) {
+          const card = document.createElement('blockquote')
+          card.className = 'guestbook-card'
+          const quote = document.createElement('p')
+          quote.textContent = message.text
+          card.append(quote)
+          if (message.name) {
+            const name = document.createElement('cite')
+            name.textContent = message.name
+            card.append(name)
+          }
+          fragment.append(card)
+        }
+        grid.replaceChildren(fragment)
+        lastRendered = snapshot
+      }
+      grid.hidden = messages.length === 0
+      status.textContent = messages.length ? '' : emptyMessage
+      status.hidden = messages.length > 0
+    } catch {
+      grid.replaceChildren()
+      grid.hidden = true
+      lastRendered = null
+      status.hidden = false
+      status.textContent = 'Guestbook messages are temporarily unavailable.'
+    } finally {
+      clearTimeout(timeout)
+      loading = false
+    }
+  }
+
+  status.textContent = 'Loading guestbook messages…'
+  refreshGuestbook()
+  setInterval(() => {
+    if (!document.hidden) refreshGuestbook()
+  },120000)
+}
+
 /* Open gallery photos at their full aspect ratio. */
 function setupGallery() {
   const cards = Array.from(document.querySelectorAll('.photo-card'))
@@ -397,6 +531,7 @@ if (loadEmbed(WEDDING_CONFIG.survey123EmbedUrl,'survey-frame','rsvp-placeholder'
   document.getElementById('survey-fallback').hidden = false
 }
 setupGallery()
+setupGuestbook()
 setupEnvelope()
 </script>
 </body>
