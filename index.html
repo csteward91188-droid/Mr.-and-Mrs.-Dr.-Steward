@@ -4,7 +4,7 @@
 <!--
  TITLE: The Steward Wedding Invitation
  AUTHOR: Christopher Steward P.h D.
- VERSION: 1.7.0 | 2026-12-31 15:17 CST
+ VERSION: 1.7.1 | 2026-12-31 16:49 CST
  DESCRIPTION: Mobile-friendly botanical wedding invitation with compact photo carousel, Survey123 RSVP, moderated guestbook, venue map and automatic NWS forecast.
  EDIT: Locate WEDDING_CONFIG near the bottom to update names, ceremony time and embed URLs. Add WebP images to images/gallery/ and GitHub Actions will build the gallery.
  PRIVACY: Keep private RSVP data and credentials out of this public repository. Connect the guestbook only to a separate public table containing approved, consented messages.
@@ -236,7 +236,7 @@ dialog::backdrop{background:var(--cream)}
 <section class="section" id="details"><div class="wrap">
   <div class="section-head"><div class="eyebrow">Save the date</div><h2>Join us for our wedding</h2><p class="muted">We can't wait to celebrate this day with you.</p></div>
   <div class="details-grid">
-    <article class="detail"><div class="eyebrow">When</div><h3 data-full-date>Sunday, April 11, 2027</h3><p id="ceremony-time" class="muted">Ceremony time to be announced.</p></article>
+    <article class="detail"><div class="eyebrow">When</div><h3 data-full-date>Sunday, April 11, 2027</h3><p id="ceremony-time" class="muted">12:30 PM CT</p></article>
     <article class="detail"><div class="eyebrow">Where</div><h3>The Brim</h3><p>14150 NW Walker Rd<br>Kansas City, MO 64163</p><a href="https://www.thebrimkc.com/" target="_blank" rel="noopener noreferrer">Venue website ↗</a></article>
   </div>
 </div></section>
@@ -301,7 +301,7 @@ const WEDDING_CONFIG = {
   partnerOne: 'Dr. Christopher Steward',
   partnerTwo: 'Elizabeth Barry',
   date: '2027-04-11',
-  ceremonyTime: '',
+  ceremonyTime: '12:30 PM CT',
   survey123EmbedUrl: 'https://survey123.arcgis.com/share/7ffecd063cff4b5395a144a64586f9df?embed=fullScreen&hide=navbar,footer',
   agolMapEmbedUrl: '',
   venueLatitude: 39.35065,
