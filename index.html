@@ -4,7 +4,7 @@
 <!--
  TITLE: The Steward Wedding Invitation
  AUTHOR: Christopher Steward P.h D.
- VERSION: 1.7.1 | 2026-12-31 16:49 CST
+ VERSION: 1.7.2 | 2026-12-31 19:13 CST
  DESCRIPTION: Mobile-friendly botanical wedding invitation with compact photo carousel, Survey123 RSVP, moderated guestbook, venue map and automatic NWS forecast.
  EDIT: Locate WEDDING_CONFIG near the bottom to update names, ceremony time and embed URLs. Add WebP images to images/gallery/ and GitHub Actions will build the gallery.
  PRIVACY: Keep private RSVP data and credentials out of this public repository. Connect the guestbook only to a separate public table containing approved, consented messages.
@@ -308,7 +308,7 @@ const WEDDING_CONFIG = {
   venueLongitude: -94.66026,
   venueTimeZone: 'America/Chicago',
   // Public, read-only table with approved messages only. Never use the RSVP layer.
-  guestbookTableUrl: '',
+  guestbookTableUrl: 'https://services6.arcgis.com/vFJKI90cih3cpgLC/arcgis/rest/services/Wedding_Guestbook/FeatureServer/0',
   guestbookMessageField: 'message',
   guestbookNameField: 'display_name',
   guestbookObjectIdField: 'OBJECTID',
